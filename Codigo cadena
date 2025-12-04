@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main(){
+
+    string txt, txt2;
+    int opcion;
+    char letra;
+
+    cout << "1)\tLongitud de txt\n";
+    cout << "2)\tConcatenar txt con otra cadena\n";
+    cout << "3)\tMostrar txt al reves\n";
+    cout << "4)\tContar un caracter en txt\n";
+    cout << "5)\tContar letras en txt\n";
+    cout << "Elija opcion: ";
+    cin >> opcion;
+
+    getline(cin, txt); // evita que se lea el enter
+
+    if(opcion == 1){
+        cout << "Ingrese txt: ";
+        getline(cin, txt);
+
+        cout << "Longitud: " << txt.length() << "\n";
+    }
+
+    else if(opcion == 2){
+        cout << "Ingrese txt: ";
+        getline(cin, txt);
+
+        cout << "Ingrese otra cadena: ";
+        getline(cin, txt2);
+
+        cout << "Resultado: " << txt + txt2 << "\n";
+    }
+
+    else if(opcion == 3){
+        cout << "Ingrese txt: ";
+        getline(cin, txt);
+
+        string rev = "";
+        for(int i = txt.length()-1; i >= 0; i--){
+            rev = rev + txt.at(i);
+        }
+
+        cout << "Reverso: " << rev << "\n";
+    }
+
+    else if(opcion == 4){
+        cout << "Ingrese txt: ";
+        getline(cin, txt);
+
+        cout << "Caracter a buscar: ";
+        cin >> letra;
+
+        int cont = 0;
+        for(int i = 0; i < txt.length(); i++){
+            if(txt.at(i) == letra){
+                cont++;
+            }
+        }
+
+        cout << "Aparece " << cont << " veces\n";
+    }
+
+    else if(opcion == 5){
+        cout << "Ingrese txt: ";
+        getline(cin, txt);
+
+        int cant = 0;
+        for(int i = 0; i < txt.length(); i++){
+            char x = txt.at(i);
+
+            if((x >= 'A' && x <= 'Z') || (x >= 'a' && x <= 'z')){
+                cant++;
+            }
+        }
+
+        cout << "Letras: " << cant << "\n";
+    }
+
+    return 0;
+}
